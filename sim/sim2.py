@@ -56,6 +56,7 @@ def run(aware):
                 if j['tier']==2 and now+rem[i]+3<j['dl']: st[i]='wait'; rem[i]+=CKPT; pz[i]+=1; lost+=j['g']*CKPT
         used=sum(jobs[i]['g'] for i in range(n) if st[i]=='run')
         q=sorted([i for i in range(n) if st[i]=='wait' and jobs[i]['arr']<=now], key=lambda i:jobs[i]['dl'])
+        ramp_left=int(os.environ.get('RAMP','0')) or 10**9
         for i in q:
             j=jobs[i]
             if aware and j['tier']>=1:
@@ -64,7 +65,10 @@ def run(aware):
                     if nxt_plus[k]<1e9 and nxt_plus[k]-now<72 and nxt_plus[k]+rem[i]*1.1+1<j['dl']: continue
                     if used+j['g']>int(N_GPU*HOLD)-inf[k]: continue
             lim=free-(int(N_GPU*RES) if (aware and j['tier']>=1) else 0)
-            if used+j['g']<=lim: st[i]='run'; used+=j['g']
+            if aware and j['tier']>=1 and j['g']>ramp_left: continue
+            if used+j['g']<=lim:
+                st[i]='run'; used+=j['g']
+                if aware and j['tier']>=1: ramp_left-=j['g']
         pw=0.0
         for i in range(n):
             if st[i]=='run':

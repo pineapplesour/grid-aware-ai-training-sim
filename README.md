@@ -24,7 +24,7 @@ python sim/sweep.py                           # 가동률·Flex 0 비중 민감�
 python plot2.py                               # 그림(sim/v2 결과 필요)
 ```
 
-환경 변수: `RATE`(시간당 작업 도착), `F0`(Flex 0 비중), `RES`(Flex 0 예약 GPU 비율), `REDH`(감축 창 시간), `RANDRED`, `NOHOLD`, `OUT`(출력 접두어).
+환경 변수: `RATE`(시간당 작업 도착), `F0`(Flex 0 비중), `RES`(Flex 0 예약 GPU 비율), `REDH`(감축 창 시간), `RANDRED`, `NOHOLD`, `RAMP`(5분당 유연 작업 시작 GPU 상한, 소프트 스타트), `OUT`(출력 접두어).
 
 ## 작성
 연세대학교 의공학과 박형빈
